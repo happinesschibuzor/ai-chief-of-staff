@@ -1,4 +1,3 @@
-
 """Read-only Gmail integration for AI Chief of Staff."""
 
 import base64
@@ -159,9 +158,7 @@ def get_gmail_service() -> Any:
     except GmailAuthenticationError:
         raise
     except (GoogleAuthError, OSError, ValueError) as exc:
-        raise GmailAuthenticationError(
-            f"Gmail authentication failed: {exc}"
-        ) from exc
+        raise GmailAuthenticationError(f"Gmail authentication failed: {exc}") from exc
 
 
 def _decode_body(data: str, charset: str = "utf-8") -> str:
@@ -249,18 +246,14 @@ def _execute_gmail_request(request: Any) -> dict[str, Any]:
     except HttpError as exc:
         status = getattr(exc.resp, "status", "unknown")
         logger.exception("Gmail API request failed with status %s", status)
-        raise GmailAPIError(
-            f"Gmail API request failed (HTTP {status})."
-        ) from exc
+        raise GmailAPIError(f"Gmail API request failed (HTTP {status}).") from exc
 
 
 def get_gmail_profile() -> dict[str, str]:
     """Return the authenticated Gmail account's profile."""
     service = get_gmail_service()
 
-    profile = _execute_gmail_request(
-        service.users().getProfile(userId="me")
-    )
+    profile = _execute_gmail_request(service.users().getProfile(userId="me"))
 
     return {
         "email_address": profile.get("emailAddress", ""),

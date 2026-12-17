@@ -20,6 +20,7 @@ SessionLocal = async_sessionmaker(
     expire_on_commit=False,
 )
 
+
 async def get_db():
     """Provide a database session to API routes."""
     async with SessionLocal() as session:

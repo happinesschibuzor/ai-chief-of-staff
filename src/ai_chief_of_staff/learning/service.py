@@ -44,9 +44,7 @@ def _validate_text(
         raise ValueError(f"{field_name} cannot be empty.")
 
     if max_length is not None and len(normalized) > max_length:
-        raise ValueError(
-            f"{field_name} cannot exceed {max_length} characters."
-        )
+        raise ValueError(f"{field_name} cannot exceed {max_length} characters.")
 
     return normalized or None
 
@@ -114,9 +112,7 @@ async def record_feedback(
                 feedback_text,
             )
         ):
-            raise ValueError(
-                "At least one feedback content field is required."
-            )
+            raise ValueError("At least one feedback content field is required.")
 
         event = FeedbackEvent(
             event_type=event_type,
@@ -177,15 +173,10 @@ async def list_feedback_events(
             required=True,
             max_length=100,
         )
-        statement = statement.where(
-            FeedbackEvent.event_type == event_type
-        )
+        statement = statement.where(FeedbackEvent.event_type == event_type)
 
     statement = (
-        statement
-        .order_by(FeedbackEvent.created_at.desc())
-        .offset(offset)
-        .limit(limit)
+        statement.order_by(FeedbackEvent.created_at.desc()).offset(offset).limit(limit)
     )
 
     result = await session.scalars(statement)
@@ -253,11 +244,9 @@ async def record_preference_evidence(
 
             # Confidence increases with repeated consistent evidence.
             preference.confidence = min(
-    0.95,
-    0.5 + 0.45 * (
-        1 - math.exp(-(preference.evidence_count - 1) / 3)
-    ),
-)
+                0.95,
+                0.5 + 0.45 * (1 - math.exp(-(preference.evidence_count - 1) / 3)),
+            )
 
             preference.source = source
             preference.is_active = True

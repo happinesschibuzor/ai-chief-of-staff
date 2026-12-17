@@ -1,4 +1,3 @@
-
 from functools import lru_cache
 
 from pydantic import SecretStr
@@ -13,13 +12,12 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = "INFO"
 
     OPENAI_API_KEY: SecretStr | None = None
-    OPENAI_MODEL: str = "gpt-6-luna"
+    OPENAI_MODEL: str = "gpt-4o-mini"
 
     GMAIL_API_KEY: SecretStr | None = None
 
     DATABASE_URL: str = (
-        "postgresql+asyncpg://chief_staff:chief_staff_dev"
-        "@localhost:5433/chief_of_staff"
+        "postgresql+asyncpg://chief_staff:chief_staff_dev@localhost:5433/chief_of_staff"
     )
 
     GOOGLE_CREDENTIALS_FILE: str = "credentials/credentials.json"
@@ -31,6 +29,7 @@ class Settings(BaseSettings):
         case_sensitive=True,
         extra="ignore",
     )
+
 
 @lru_cache
 def get_settings() -> Settings:

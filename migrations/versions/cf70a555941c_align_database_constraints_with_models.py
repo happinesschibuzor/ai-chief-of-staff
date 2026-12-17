@@ -1,4 +1,3 @@
-
 """align database constraints with models
 
 Revision ID: cf70a555941c
@@ -69,6 +68,5 @@ def downgrade() -> None:
     op.create_check_constraint(
         "ck_approval_action_status",
         "approval_actions",
-        "status IN ('pending', 'approved', 'rejected', "
-        "'executed', 'expired')",
+        "status IN ('pending', 'approved', 'rejected', 'executed', 'expired')",
     )

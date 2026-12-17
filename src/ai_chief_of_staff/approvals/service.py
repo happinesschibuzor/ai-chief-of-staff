@@ -1,4 +1,3 @@
-
 import hashlib
 import json
 import uuid
@@ -64,13 +63,9 @@ def calculate_payload_hash(payload: dict[str, Any]) -> str:
             allow_nan=False,
         )
     except (TypeError, ValueError) as exc:
-        raise ValueError(
-            "Payload must contain valid JSON data."
-        ) from exc
+        raise ValueError("Payload must contain valid JSON data.") from exc
 
-    return hashlib.sha256(
-        canonical_payload.encode("utf-8")
-    ).hexdigest()
+    return hashlib.sha256(canonical_payload.encode("utf-8")).hexdigest()
 
 
 async def create_approval_action(
@@ -119,9 +114,7 @@ async def get_approval_action(
     action = await session.get(ApprovalAction, action_id)
 
     if action is None:
-        raise ActionNotFoundError(
-            f"Approval action {action_id} was not found."
-        )
+        raise ActionNotFoundError(f"Approval action {action_id} was not found.")
 
     return action
 
@@ -132,17 +125,13 @@ async def approve_action(
 ) -> ApprovalAction:
     """Approve a pending action if it has not expired or changed."""
     result = await session.execute(
-        select(ApprovalAction)
-        .where(ApprovalAction.id == action_id)
-        .with_for_update()
+        select(ApprovalAction).where(ApprovalAction.id == action_id).with_for_update()
     )
 
     action = result.scalar_one_or_none()
 
     if action is None:
-        raise ActionNotFoundError(
-            f"Approval action {action_id} was not found."
-        )
+        raise ActionNotFoundError(f"Approval action {action_id} was not found.")
 
     if action.status != "pending":
         raise InvalidActionStateError(
@@ -156,9 +145,7 @@ async def approve_action(
         action.status = "expired"
         await session.commit()
 
-        raise ActionExpiredError(
-            "This approval request has expired."
-        )
+        raise ActionExpiredError("This approval request has expired.")
 
     actual_hash = calculate_payload_hash(action.payload)
 
@@ -186,17 +173,13 @@ async def reject_action(
 ) -> ApprovalAction:
     """Reject a pending or approved action."""
     result = await session.execute(
-        select(ApprovalAction)
-        .where(ApprovalAction.id == action_id)
-        .with_for_update()
+        select(ApprovalAction).where(ApprovalAction.id == action_id).with_for_update()
     )
 
     action = result.scalar_one_or_none()
 
     if action is None:
-        raise ActionNotFoundError(
-            f"Approval action {action_id} was not found."
-        )
+        raise ActionNotFoundError(f"Approval action {action_id} was not found.")
 
     if action.status not in {"pending", "approved"}:
         raise InvalidActionStateError(
@@ -223,17 +206,13 @@ async def claim_action_for_execution(
     the same action while the first request is processing it.
     """
     result = await session.execute(
-        select(ApprovalAction)
-        .where(ApprovalAction.id == action_id)
-        .with_for_update()
+        select(ApprovalAction).where(ApprovalAction.id == action_id).with_for_update()
     )
 
     action = result.scalar_one_or_none()
 
     if action is None:
-        raise ActionNotFoundError(
-            f"Approval action {action_id} was not found."
-        )
+        raise ActionNotFoundError(f"Approval action {action_id} was not found.")
 
     if action.status != "approved":
         raise InvalidActionStateError(
@@ -247,9 +226,7 @@ async def claim_action_for_execution(
         action.status = "expired"
         await session.commit()
 
-        raise ActionExpiredError(
-            "This approval request has expired."
-        )
+        raise ActionExpiredError("This approval request has expired.")
 
     actual_hash = calculate_payload_hash(action.payload)
 
@@ -277,17 +254,13 @@ async def mark_action_executed(
 ) -> ApprovalAction:
     """Mark a successfully completed external action as executed."""
     result = await session.execute(
-        select(ApprovalAction)
-        .where(ApprovalAction.id == action_id)
-        .with_for_update()
+        select(ApprovalAction).where(ApprovalAction.id == action_id).with_for_update()
     )
 
     action = result.scalar_one_or_none()
 
     if action is None:
-        raise ActionNotFoundError(
-            f"Approval action {action_id} was not found."
-        )
+        raise ActionNotFoundError(f"Approval action {action_id} was not found.")
 
     if action.status != "executing":
         raise InvalidActionStateError(

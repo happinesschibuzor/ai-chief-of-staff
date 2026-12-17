@@ -5,11 +5,12 @@ Revises: 846b34720d86
 Create Date: 2026-12-17 09:12:03.486963
 
 """
+
 from collections.abc import Sequence
 
 # revision identifiers, used by Alembic.
-revision: str = '354ebb97733e'
-down_revision: str | Sequence[str] | None = '846b34720d86'
+revision: str = "354ebb97733e"
+down_revision: str | Sequence[str] | None = "846b34720d86"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 

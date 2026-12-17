@@ -58,12 +58,8 @@ async def test_record_feedback(db_session):
     assert event.id is not None
     assert event.event_type == "draft_edited"
     assert event.original_content == "Hello, how are you?"
-    assert event.revised_content == (
-        "Hello, I hope you are doing well."
-    )
-    assert event.feedback_text == (
-        "Use a more professional tone."
-    )
+    assert event.revised_content == ("Hello, I hope you are doing well.")
+    assert event.feedback_text == ("Use a more professional tone.")
 
 
 @pytest.mark.asyncio
@@ -302,9 +298,7 @@ async def test_preference_is_persisted(db_session):
     )
 
     result = await db_session.scalars(
-        select(UserPreference).where(
-            UserPreference.preference_key == "email.signature"
-        )
+        select(UserPreference).where(UserPreference.preference_key == "email.signature")
     )
 
     preference = result.one()
@@ -320,9 +314,7 @@ async def test_feedback_is_persisted(db_session):
         feedback_text="Keep responses concise.",
     )
 
-    result = await db_session.scalars(
-        select(FeedbackEvent)
-    )
+    result = await db_session.scalars(select(FeedbackEvent))
 
     events = result.all()
 

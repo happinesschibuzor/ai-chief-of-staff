@@ -1,4 +1,3 @@
-
 from ai_chief_of_staff.integrations.gmail import (
     get_gmail_profile,
     list_inbox_messages,

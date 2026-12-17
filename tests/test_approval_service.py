@@ -1,4 +1,3 @@
-
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -21,9 +20,7 @@ from ai_chief_of_staff.database.models import ApprovalAction
 
 @pytest.fixture
 async def db_session():
-    engine = create_async_engine(
-        "sqlite+aiosqlite:///:memory:"
-    )
+    engine = create_async_engine("sqlite+aiosqlite:///:memory:")
 
     async with engine.begin() as connection:
         await connection.run_sync(
