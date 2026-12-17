@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+credentials/*
+!credentials/.gitkeep
+token.json
+*.pem
+*.key
+
+# Database and logs
+*.db
+*.sqlite3
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,22 @@
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: ai-chief-of-staff-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: chief_staff
+      POSTGRES_PASSWORD: chief_staff_dev
+      POSTGRES_DB: chief_of_staff
+    ports:
+      - "5433:5432"
+    volumes:
+      - chief_staff_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chief_staff -d chief_of_staff"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  chief_staff_data:
